@@ -30,6 +30,9 @@ def validate_orders(df: pd.DataFrame):
 
     flag(df.duplicated(subset="order_id", keep="first"), "duplicate order_id")
 
+    country = df["country"].astype(str).str.strip()
+    flag(df["country"].isna() | ~country.str.fullmatch(r"[A-Za-z]{2}"), "invalid country")
+    
     is_bad = pd.Series([len(reasons[i]) > 0 for i in df.index], index=df.index)
 
     rejected = df[is_bad].copy()

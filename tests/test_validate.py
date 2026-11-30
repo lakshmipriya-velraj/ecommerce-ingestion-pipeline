@@ -5,7 +5,7 @@ from src.validate import validate_orders
 def row(**overrides):
     base = {
         "order_id": 1, "customer_id": "C001", "product_id": "P001",
-        "quantity": 2, "unit_price": 10.0, "order_date": "2024-01-15",
+        "quantity": 2, "unit_price": 10.0, "order_date": "2024-01-15", "country": "US",
     }
     base.update(overrides)
     return base
@@ -45,3 +45,12 @@ def test_duplicate_order_id_is_rejected():
     valid, rejected = run(row(), row())
     assert len(valid) == 1 and len(rejected) == 1
     assert "duplicate order_id" in rejected.iloc[0]["reject_reason"]
+
+def test_bad_country_is_rejected():
+    _, rejected = run(row(country="USA"))
+    assert "invalid country" in rejected.iloc[0]["reject_reason"]
+
+
+def test_missing_country_is_rejected():
+    _, rejected = run(row(country=None))
+    assert "invalid country" in rejected.iloc[0]["reject_reason"]
