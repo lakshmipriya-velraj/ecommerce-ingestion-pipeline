@@ -69,6 +69,6 @@ half a file.
 
 ![S3 raw, clean and rejected zones](docs/images/s3-zones.png)
 ![Lambda trigger configuration](docs/images/lambda-trigger.png)
-![CloudWatch log showing counts](docs/images/cloudwatch-log.png)
+![CloudWatch log showing counts](docs/images/cloudwatch-logs.png)
 
 
