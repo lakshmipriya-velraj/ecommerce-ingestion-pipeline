@@ -1,5 +1,5 @@
 # ecommerce-ingestion-pipeline
-Event-driven data pipeline on AWS: S3 → Lambda → MySQL, with data validation, rejected-record handling and a star schema for analytics.
+Event-driven data pipeline on AWS: S3 → Lambda (validate, split, alert) → clean/rejected files, then a Python loader fills a MySQL star schema.
 # E-Commerce Order Ingestion Pipeline
 
 Event-driven data pipeline on AWS: files uploaded to S3 are validated by Lambda,
