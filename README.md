@@ -1,18 +1,25 @@
 # ecommerce-ingestion-pipeline
-Event-driven data pipeline on AWS: S3 → Lambda (validate, split, alert) → clean/rejected files, then a Python loader fills a MySQL star schema.
+Event-driven data pipeline on AWS: S3 upload triggers Lambda to validate orders, split clean and rejected files and send SNS alerts; a Python loader fills a MySQL star schema.
 # E-Commerce Order Ingestion Pipeline
 
-Event-driven data pipeline on AWS: files uploaded to S3 are validated by Lambda,
-split into clean and rejected records, and loaded into a MySQL star schema.
+# E-Commerce Order Ingestion Pipeline
+Event-driven data pipeline on AWS. Order files uploaded to S3 are validated by
+Lambda and split into clean and rejected records. A Python loader then loads the
+validated data into a MySQL star schema for analytics.
 
 ## Architecture
 
 ![Pipeline architecture](docs/architecture.png)
 
 
-Flow: CSV upload to S3 `raw/` -> S3 event triggers Lambda -> Lambda validates ->
-valid rows to `clean/`, invalid rows to `rejected/` with reasons -> SNS email alert
-when rows are rejected. A Python loader loads validated data into MySQL.
+Flow:
+1. A CSV is uploaded to the S3 `raw/` prefix.
+2. The S3 event triggers a Lambda function.
+3. Lambda validates every row, writes valid rows to `clean/` and invalid rows to
+   `rejected/` (with a `reject_reason` column), and sends an SNS email alert when
+   rows are rejected.
+4. A separate Python loader (`src/load.py`, run through `run_local_pipeline`) loads
+   the validated data into the MySQL star schema.
 
 ## Tech stack
 Python, pandas, pytest, AWS (S3, Lambda, SNS, IAM, CloudWatch), MySQL, Git
